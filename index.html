@@ -1,0 +1,84 @@
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>luxOTO | Lüks İlan Platformu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="successBox">
+        <i class="fas fa-check-circle"></i> 
+        <span id="msg">Başarılı!</span>
+    </div>
+
+    <header>
+        <div class="logo">luxOTO</div>
+        <div class="header-icons">
+            <i class="fab fa-instagram" onclick="window.open('https://instagram.com/taha.bozdemir10')"></i>
+            <i class="fab fa-whatsapp" onclick="window.open('https://wa.me/905526085730')"></i>
+        </div>
+        <div id="authSection">
+            <button class="auth-btn" onclick="openModal('loginModal')">Giriş / Kaydol</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3 style="color:var(--yellow)">Markalar</h3>
+            <div id="brandLinks">
+                <p onclick="filterAds('Tümü')" style="cursor:pointer">Tümü</p>
+                </div>
+            <hr style="border: 0.5px solid #333;">
+            <button class="auth-btn" style="width:100%" onclick="checkAuthForAd()">+ İlan Ver</button>
+        </div>
+        
+        <div class="main">
+            <input type="text" id="search" class="search-bar" placeholder="Araç markası veya modeli ara...">
+            <div class="ads-grid" id="adList">
+                </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="closeModals()">&times;</span>
+            <h2 style="color:var(--yellow)">Giriş Yap</h2>
+            <input type="email" id="logEmail" placeholder="E-posta">
+            <input type="password" id="logPass" placeholder="Şifre">
+            <button class="auth-btn" style="width:100%" id="btnLog">Giriş</button>
+            <p style="text-align:center">Hesabın yok mu? <a href="javascript:void(0)" onclick="openModal('regModal')" style="color:var(--orange)">Kaydol</a></p>
+        </div>
+    </div>
+
+    <div id="regModal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="closeModals()">&times;</span>
+            <h2 style="color:var(--yellow)">Yeni Hesap Oluştur</h2>
+            <input type="email" id="regEmail" placeholder="E-posta">
+            <input type="password" id="regPass" placeholder="Şifre">
+            <input type="tel" id="regPhone" placeholder="Telefon (WhatsApp için)">
+            <button class="auth-btn" style="width:100%" id="btnReg">Kayıt Ol</button>
+            <button class="auth-btn" style="width:100%; background:white; color:black; margin-top:10px;" id="btnGoogle">
+                <i class="fab fa-google"></i> Google ile Bağlan
+            </button>
+        </div>
+    </div>
+
+    <div id="adModal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="closeModals()">&times;</span>
+            <h2 style="color:var(--yellow)">İlan Ver</h2>
+            <input type="text" id="adBrand" placeholder="Marka (Örn: BMW)">
+            <input type="text" id="adModel" placeholder="Model (Örn: M4)">
+            <input type="number" id="adYear" placeholder="Yıl">
+            <label style="font-size:12px; color:var(--orange)">Araç Fotoğrafı (Zorunlu):</label>
+            <input type="file" id="adImg" accept="image/*">
+            <button class="auth-btn" style="width:100%" id="btnUpload">İlanı Yayınla</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
